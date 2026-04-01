@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bitnet-langgraph-demo"
+version = "0.1.0"
+description = "Educational local BitNet + LangGraph playground for CPU inference."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "accelerate>=1.2.0",
+  "fastapi>=0.115.0",
+  "huggingface-hub>=0.30.0",
+  "langgraph>=0.3.0",
+  "python-dotenv>=1.0.1",
+  "sentencepiece>=0.2.0",
+  "torch>=2.5.0",
+  "transformers>=5.4.0",
+  "uvicorn>=0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+observability = [
+  "langfuse>=2.58.0",
+]
+
+[project.scripts]
+bitnet-demo = "app.cli:main"
+bitnet-demo-api = "app.api:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
